@@ -1,6 +1,10 @@
 # High-Performance Data Engine (HPDE)
 
-The High-Performance Data Engine (HPDE) is a low-latency, multi-threaded data processing system designed to interface directly with low-level hardware. It is built with a focus on achieving sub-microsecond end-to-end latency, lock-free concurrency, deterministic memory behavior, and minimal OS interference.
+The High-Performance Data Engine (HPDE) is a low-latency, multi-threaded data processing system designed to interface directly with low-level hardware. It is built around lock-free concurrency, deterministic memory behavior, and minimal OS interference, with a focus on measuring tail latency (p99 / p99.9) as well as averages.
+
+![HPDE latency benchmark](benchmark/image.png)
+
+> Benchmark run with the included harness (`./hpde_benchmark --iterations 200000 --work 128 --workers 2 --no_drop`): roughly 750 µs average, 700 µs p50, 2.75 ms p99 and 3.18 ms p99.9 end-to-end per operation. Re-run on your own hardware for exact figures.
 
 ## Build Instructions
 
@@ -77,12 +81,14 @@ Data Engine/
   - Benchmark orchestration script
   - Configuration via CLI flags
 
-## Performance Constraints
+## Performance Goals
 
-- Sub-microsecond end-to-end latency
+- Low, predictable end-to-end latency (tracked via avg, p50, p99 and p99.9)
 - Lock-free concurrency
 - Deterministic memory behavior
 - Minimal OS interference
+
+See the benchmark section above for measured numbers from the included harness.
 
 ## Testing & Validation
 
